@@ -1,0 +1,9 @@
+item_type,color,location,label
+wallet,black,library,1
+phone,black,canteen,1
+laptop,silver,lab,1
+keys,metal,parking,1
+bag,blue,library,1
+wallet,brown,parking,0
+phone,white,hostel,0
+bag,red,canteen,0

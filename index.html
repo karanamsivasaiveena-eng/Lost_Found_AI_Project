@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Lost & Found Portal</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Lost & Found Portal</h1>
+
+<!-- Alert Message -->
+{% if prediction_text %}
+<div class="alert">
+{{ prediction_text }}
+</div>
+{% endif %}
+
+<!-- Form -->
+
+<form action="/predict" method="post">
+
+<h2>Report Item</h2>
+
+<label>Item Type</label>
+<input type="text" name="item" placeholder="wallet / phone / bag" required>
+
+<label>Color</label>
+<input type="text" name="color" placeholder="black / blue" required>
+
+<label>Location</label>
+<input type="text" name="location" placeholder="library / canteen" required>
+
+<button type="submit">Check Match</button>
+
+</form>
+
+</div>
+
+
+<!-- Dashboard Section -->
+
+<div class="dashboard">
+
+<h2>Lost & Found Statistics</h2>
+
+<canvas id="lostChart"></canvas>
+
+</div>
+
+
+<div class="dashboard">
+
+<h2>Item Category Graph</h2>
+
+<canvas id="itemChart"></canvas>
+
+</div>
+
+
+<script>
+
+<!-- Bar Chart -->
+
+const ctx = document.getElementById('lostChart');
+
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['Wallet', 'Phone', 'Laptop', 'Keys', 'Bag'],
+datasets: [{
+label: 'Items Reported',
+data: [12, 19, 7, 5, 9],
+backgroundColor: [
+'red',
+'blue',
+'green',
+'orange',
+'purple'
+]
+}]
+},
+options: {
+responsive: true
+}
+});
+
+
+<!-- Pie Chart -->
+
+const ctx2 = document.getElementById('itemChart');
+
+new Chart(ctx2, {
+type: 'pie',
+data: {
+labels: ['Lost', 'Found'],
+datasets: [{
+data: [30, 18],
+backgroundColor: [
+'#ff4d4d',
+'#33cc33'
+]
+}]
+},
+options: {
+responsive: true
+}
+});
+
+</script>
+
+</body>
+</html>
